@@ -1,5 +1,6 @@
 import { DATA } from './data.js';
-import { CircleAnim } from './anim.js';
+import { Stage } from './stage.js';
+import { hit } from './circle.js';
 import { link } from './sync.js';
 import { icon } from './icons.js';
 import { DUR } from './docdemo.js';
@@ -11,7 +12,7 @@ const app = $('#app');
 function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 800); app.style.transform = `scale(${s})`; app.style.left = (innerWidth - 1280 * s) / 2 + 'px'; app.style.top = (innerHeight - 800 * s) / 2 + 'px'; }
 addEventListener('resize', fit); fit();
 await document.fonts.ready;
-const mini = new CircleAnim($('#mini'));
+const mini = new Stage($('#mini'));
 let st = { screen: 'home', lang: 'ar', b: -1, p: -1, c: -1, done: [], allon: false, doc: 0 };
 const send = link(m => { if (m.type === 'hello') push(); });
 function push() { send({ type: 'state', st }); }
@@ -26,6 +27,7 @@ function go(patch) {
 }
 const ACT = {
   home: () => go({ screen: 'home', doc: 0 }),
+  back: () => back(),
   block: b => go({ screen: 'block', b: +b, p: -1, c: -1, allon: false, doc: 0 }),
   part: p => go({ p: +p, c: -1, allon: false, doc: 0 }),
   comp: c => go({ c: +c, doc: 0 }),
@@ -39,6 +41,27 @@ const ACT = {
   again: () => go({ screen: 'home', done: [], doc: 0 }),
 };
 let demoT = null;
+// one level back: component → part → block → home (and out of the demo / one-platform view first)
+function back() {
+  if (st.doc) return go({ doc: 0 });
+  if (st.screen === 'finale' || st.screen === 'attract') return go({ screen: 'home' });
+  if (st.screen !== 'block') return;
+  if (st.allon) return go({ allon: false });
+  if (st.b !== 1 && st.c >= 0) return go({ c: -1 });
+  if (st.p >= 0) return go({ p: -1, c: -1 });
+  go({ screen: 'home' });
+}
+// taps on the mirrored round screen work like the buttons
+$('.mini').addEventListener('click', e => {
+  if (st.doc) return;
+  const R = $('.mini').getBoundingClientRect(), x = (e.clientX - R.left) / R.width * 576, y = (e.clientY - R.top) / R.height * 576;
+  const h = hit(mini.anim.cur || {}, x, y); if (!h) return;
+  const ripple = document.createElement('i'); ripple.className = 'ripple'; ripple.style.left = (e.clientX - R.left) + 'px'; ripple.style.top = (e.clientY - R.top) + 'px'; $('.mini').appendChild(ripple); setTimeout(() => ripple.remove(), 650);
+  if (h.type === 'core') return back();
+  if (h.type === 'block') return ACT.block(h.i);
+  if (h.type === 'part') return st.b !== 1 && st.p === h.i ? go({ c: -1 }) : ACT.part(h.i);
+  if (h.type === 'comp') return ACT.comp(h.i);
+});
 function step(d) {
   const B = DATA.blocks[st.b];
   if (st.b === 1) { const n = B.parts.length; go({ p: (st.p + d + n) % n }); }
@@ -141,13 +164,15 @@ function draw() {
   if (B && st.p >= 0) crumb.push(A(B.parts[st.p].ar, B.parts[st.p].en || B.parts[st.p].code)[0]);
   $('#crumb').textContent = crumb.join(' / ');
   $('#homeb').classList.toggle('hidden', st.screen === 'home');
+  $('#backb').classList.toggle('hidden', st.screen === 'home');
   let chip = A('المنظومة القضائية', 'Judicial ecosystem')[0] + ` ${st.done.length}/3`;
   if (B) { chip = A(B.ar, B.en)[0]; if (st.p >= 0) { const P = B.parts[st.p]; chip += ' · ' + A(P.ar, P.en || P.code)[0]; if (st.c >= 0) chip += ' · ' + A(P.items[st.c].ar, P.items[st.c].en)[0]; } }
   if (st.doc) chip = A('ذكاء المستندات · عرض حي', 'Document intelligence · live demo')[0];
   $('#chip').textContent = chip;
   document.querySelectorAll('[data-a="lang"]').forEach(b => b.classList.toggle('on', b.dataset.v === st.lang));
   $('#panel').innerHTML = st.doc ? docV() : st.screen === 'finale' ? finaleV() : B ? blockV() : homeV();
-  mini.set({ ...st, b: st.screen === 'block' ? st.b : -1, fin: st.screen === 'finale' });
+  mini.show(st);
+  $('.mini').classList.remove('pulse-on'); void $('.mini').offsetWidth; $('.mini').classList.add('pulse-on');
   clearInterval(docTick);
   if (st.doc) {
     const tick = () => {

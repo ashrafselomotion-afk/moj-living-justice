@@ -27,10 +27,10 @@ export function tw(t, size, bold = true) {
 export const isAr = t => /[؀-ۿ]/.test(t);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function radial(x, y, a, l1, l2, L, Wd, c1, c2, op = 1) {
-  const r = a <= 90 || a > 270 ? -a : 180 - a;
-  let s1 = Math.min(19, Wd * 0.40), s2 = Math.min(12.5, Wd * 0.27);
-  while (s1 > 7 && tw(l1, s1) > L) s1 -= 0.5;
-  while (s2 > 6 && tw(l2, s2, false) > L) s2 -= 0.5;
+  const r = -a;   // every slice label reads the same way, whatever its angle
+  let s1 = Math.min(22, Wd * 0.52), s2 = Math.min(14, Wd * 0.34);
+  while (s1 > 9 && tw(l1, s1) > L) s1 -= 0.5;
+  while (s2 > 7.5 && tw(l2, s2, false) > L) s2 -= 0.5;
   const g = Math.max(3, Wd * 0.04);
   const d1 = isAr(l1) ? 'direction="rtl"' : '', d2 = isAr(l2) ? 'direction="rtl"' : '';
   return `<g opacity="${f1(op)}" transform="translate(${f1(x)},${f1(y)}) rotate(${f1(r)})"><text ${d1} text-anchor="middle" font-family="Thm" font-weight="700" font-size="${f1(s1)}" fill="${c1}" y="${f1(-g / 2)}">${esc(l1)}</text><text ${d2} text-anchor="middle" font-family="Thm" font-weight="500" font-size="${f1(s2)}" fill="${c2}" y="${f1(s2 + g / 2)}">${esc(l2)}</text></g>`;
@@ -88,7 +88,7 @@ export function render(q) {
     const ac = BA[b] + off, half = lerp(58.5, 60, g), r0 = lerp(80, 66, g), R1 = lerp(188, 262, g);
     const a0 = ac - half, a1 = ac + half, n = NCH[b];
     const sel = q.sel ?? -1, w = sel >= 0 ? (q.w || 0) : 0;
-    const wsel = b === 1 ? (a1 - a0) / n : 96;
+    const wsel = b === 1 ? (a1 - a0) / n : 104;
     const L = layout(n, a0, a1, b === 1 ? -1 : sel, w, wsel);
     const done = q.done?.[b] || 0;
     s += `<path d="${sec(r0 - 8, R1 + 10, a0 - 2, a1 + 2)}" fill="rgba(110,240,255,${f1(0.16 * g)})" filter="url(#glw)"/>`;
@@ -104,8 +104,8 @@ export function render(q) {
           const gg = Math.min(0.5, (t1 - t0) * 0.07), u0 = t0 + gg, u1 = t1 - gg, on = j === q.c;
           const pop = on ? (q.cp || 0) : 0, rr = ro - 2 + 12 * pop;
           s += `<path opacity="${f1(w)}" d="${sec(r0 + 30, rr, u0, u1)}" fill="${on && pop > 0.3 ? 'url(#gOn)' : 'url(#gNew)'}" stroke="${on ? AQ : 'rgba(170,220,255,0.6)'}" stroke-width="${on ? 1.6 : 0.8}"/>`;
-          const rm = (r0 + 40 + rr - 22) / 2, [x, y] = P(rm, (u0 + u1) / 2), Ll = rr - 22 - (r0 + 40);
-          const Wd = 2 * (r0 + 40 + 0.35 * Ll) * Math.sin(rad((u1 - u0) / 2));
+          const rm = (r0 + 34 + rr - 20) / 2, [x, y] = P(rm, (u0 + u1) / 2), Ll = rr - 20 - (r0 + 34);
+          const Wd = 2 * (r0 + 34 + 0.45 * Ll) * Math.sin(rad((u1 - u0) / 2));
           const lit = on && pop > 0.3;
           s += radial(x, y, (u0 + u1) / 2, CM[j].ar, CM[j].en, Ll, Wd, lit ? '#04121E' : '#fff', lit ? '#0A2A3A' : 'rgba(215,240,255,0.88)', w);
           const [nx, ny] = P(rr - 11, (u0 + u1) / 2);
@@ -122,7 +122,7 @@ export function render(q) {
       if (labOp > 0.02) {
         const [l1, l2] = partLabel(b, i);
         const rm = (r0 + 14 + rr - 24) / 2, [x, y] = P(rm, am), Ll = rr - 24 - (r0 + 14);
-        const Wd = 2 * (r0 + 14 + 0.35 * Ll) * Math.sin(rad((e2 - s2) / 2));
+        const Wd = 2 * (r0 + 14 + 0.45 * Ll) * Math.sin(rad((e2 - s2) / 2));
         s += radial(x, y, am, l1, l2, Ll, Wd, on ? '#04121E' : '#fff', on ? '#0A2A3A' : 'rgba(215,240,255,0.88)', labOp);
       }
       if (g > 0.3) { const [nx, ny] = P(rr - 12, am); s += `<text opacity="${f1(Math.min(1, g * 1.5) * (dim && b !== 1 ? 0.6 : 1))}" x="${f1(nx)}" y="${f1(ny + 3.5)}" text-anchor="middle" font-family="Thm" font-weight="700" font-size="${(e2 - s2) > 6 ? 10 : 8}" fill="${on ? '#04121E' : AQ}">${i + 1}</text>`; }
@@ -156,14 +156,53 @@ function blockHome(i, a, done, fin, txtOp, lang, hl) {
   return s;
 }
 function blockLabel(i, a, on, lang, op) {
-  const B = DATA.blocks[i], [x, y] = P(136, a), [t1, t2] = lang === 'ar' ? [B.ar, B.en] : [B.en, B.ar];
-  return `<g opacity="${f1(op)}">${iconG(B.icon, x, y - 18, 24, on ? '#fff' : AQ)}<text x="${f1(x)}" y="${f1(y + 8)}" text-anchor="middle" font-family="Thm" font-weight="700" font-size="15" fill="#fff" ${isAr(t1) ? 'direction="rtl"' : ''}>${esc(t1)}</text><text x="${f1(x)}" y="${f1(y + 21)}" text-anchor="middle" font-family="Thm" font-size="10.5" fill="#BFEFFF" ${isAr(t2) ? 'direction="rtl"' : ''}>${esc(t2)}</text><text x="${f1(x)}" y="${f1(y + 33)}" text-anchor="middle" font-family="Thm" font-weight="700" font-size="10" fill="${AQ}">${NCH[i]}</text></g>`;
+  const B = DATA.blocks[i], [t1, t2] = lang === 'ar' ? [B.ar, B.en] : [B.en, B.ar];
+  const m = ((a % 360) + 360) % 360, up = m <= 180;
+  const [ix, iy] = P(166, a);
+  let s = `<g opacity="${f1(op)}">${iconG(B.icon, ix, iy, 22, on ? '#fff' : AQ)}`;
+  s += arctext(up ? 132 : 120, a, 110, t1, 15, '#fff', 700);
+  s += arctext(up ? 115 : 137, a, 110, t2, 10.5, '#BFEFFF', 500);
+  s += arctext(up ? 100 : 152, a, 30, String(NCH[i]), 10, AQ, 700);
+  return s + '</g>';
 }
 // ---------- state → target numbers
 export function target(st) {
   const done = [0, 1, 2].map(i => st.done?.includes(i) ? 1 : 0);
   if (st.b == null || st.b < 0) return { off: 0, bgS: 1, bgOp: 1, b: -1, g: 0, sel: -1, w: 0, c: -1, cp: 0, done, fin: st.fin ? 1 : 0, lang: st.lang, hl: st.hl ?? -1 };
   const sel = st.p ?? -1;
-  return { off: 90 - BA[st.b], bgS: 0.84, bgOp: 0.75, b: st.b, g: 1, sel, w: sel >= 0 ? 1 : 0, c: st.c ?? -1, cp: (st.c ?? -1) >= 0 || st.b === 1 ? 1 : 0, done, fin: 0, lang: st.lang, allon: !!st.allon, hl2: -1 };
+  return { off: OPEN_AT - BA[st.b], bgS: 0.84, bgOp: 0.75, b: st.b, g: 1, sel, w: sel >= 0 ? 1 : 0, c: st.c ?? -1, cp: (st.c ?? -1) >= 0 || st.b === 1 ? 1 : 0, done, fin: 0, lang: st.lang, allon: !!st.allon, hl2: -1 };
 }
+// an open block sits at the upper right, so every radial label reads the same way and stays upright
+export const OPEN_AT = 30;
 export const NUM = ['off', 'bgS', 'bgOp', 'g', 'w', 'cp', 'fin'];
+
+// ---------- what is under a tap at (x, y) in 576 × 576 units, for the current params q
+const inArc = (a, s, e) => (((a - s) % 360) + 360) % 360 <= (e - s);
+export function hit(q, x, y) {
+  const dx = x - 288, dy = 288 - y, r = Math.hypot(dx, dy), a = ((Math.atan2(dy, dx) * 180 / Math.PI) + 360) % 360;
+  const b = q.b ?? -1, g = q.g || 0, off = q.off || 0;
+  if (r < (b >= 0 ? 58 : 72)) return { type: 'core' };
+  if (b >= 0) {
+    const ac = BA[b] + off, half = 60, r0 = 66, R1 = 274;
+    if (r >= r0 && r <= R1 + 12 && inArc(a, ac - half, ac + half)) {
+      const n = NCH[b], sel = q.sel ?? -1;
+      const L = layout(n, ac - half, ac + half, b === 1 ? -1 : sel, sel >= 0 ? 1 : 0, b === 1 ? 120 / n : 104);
+      for (let i = 0; i < n; i++) {
+        const [s0, e0] = L[i];
+        if (!inArc(a, s0, e0)) continue;
+        if (i === sel && b !== 1) {
+          const m = compsOf(b, sel).length, d = (e0 - s0) / m;
+          const j = Math.min(m - 1, Math.floor((((a - s0) % 360) + 360) % 360 / d));
+          return { type: 'comp', i: j };
+        }
+        return { type: 'part', i };
+      }
+    }
+    // a faded block behind → open that block
+    const sc = q.bgS ?? 1, rr = r / sc;
+    for (let i = 0; i < 3; i++) if (i !== b && rr >= 80 && rr <= 188 && inArc(a, BA[i] + off - 58.5, BA[i] + off + 58.5)) return { type: 'block', i };
+    return null;
+  }
+  if (r >= 80 && r <= 190) for (let i = 0; i < 3; i++) if (inArc(a, BA[i] - 58.5, BA[i] + 58.5)) return { type: 'block', i };
+  return null;
+}
