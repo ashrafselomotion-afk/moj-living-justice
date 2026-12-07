@@ -1,0 +1,12 @@
+{
+  "name": "moj-living-justice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MOJ GITEX 2026 · Screen 12 — touch controller and 1.5 m round display (Living Justice)",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes http-server . -p 8080 -c-1",
+    "relay": "node server/relay.mjs"
+  },
+  "dependencies": { "ws": "^8.18.0" }
+}
