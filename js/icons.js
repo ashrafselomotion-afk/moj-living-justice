@@ -1,0 +1,25 @@
+export const IC = {
+ "layers": "<path d=\"M12 3 2 8l10 5 10-5-10-5Z\"/><path d=\"m2 13 10 5 10-5\"/><path d=\"m2 17.5 10 5 10-5\"/>",
+ "network": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"4\" cy=\"5\" r=\"1.8\"/><circle cx=\"20\" cy=\"5\" r=\"1.8\"/><circle cx=\"4\" cy=\"19\" r=\"1.8\"/><circle cx=\"20\" cy=\"19\" r=\"1.8\"/><path d=\"m5.5 6.3 4.3 3.7M18.5 6.3l-4.3 3.7M5.5 17.7l4.3-3.7M18.5 17.7l-4.3-3.7\"/>",
+ "chip": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M9.5 15v-4.2a1.3 1.3 0 0 1 2.6 0V15M9.5 13h2.6M14.6 9.5V15\"/><path d=\"M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3\"/>",
+ "gavel": "<path d=\"m14 4 6 6\"/><path d=\"m11.5 6.5 6 6\"/><path d=\"m13 5-5 5 3 3 5-5\"/><path d=\"m9.5 11.5-6 6 2 2 6-6\"/><path d=\"M13 21h8\"/>",
+ "horizon": "<path d=\"M2 17h20\"/><path d=\"M6 17a6 6 0 0 1 12 0\"/><path d=\"M12 4v3M4.9 7.9l2 2M19.1 7.9l-2 2\"/><path d=\"M8 21h8\"/>",
+ "journey": "<circle cx=\"6\" cy=\"6\" r=\"2.4\"/><path d=\"M6 10.5v3a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v.5\"/><path d=\"m16 17.5 2 2 2-2\"/><path d=\"m14.5 4.5 1.3 2.6 2.7.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.7-.4Z\"/>",
+ "users": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M16 14.2a5 5 0 0 1 5 5\"/>",
+ "shieldlock": "<path d=\"M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z\"/><rect x=\"9\" y=\"11\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M10 11V9.5a2 2 0 0 1 4 0V11\"/>",
+ "grid": "<rect x=\"3\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"3\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"3\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"7.5\" height=\"7.5\" rx=\"1.5\"/>",
+ "bus": "<path d=\"M2 12h20\"/><circle cx=\"6\" cy=\"12\" r=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"12\" r=\"2\"/><path d=\"M6 10V5h4M12 10V4M18 10V5h-4M6 14v5h4M18 14v5h-4M12 14v6\"/>",
+ "chart": "<path d=\"M3 21h18\"/><path d=\"M6 17v-5M10.5 17V8M15 17v-7M19.5 17V5\"/>",
+ "doccheck": "<path d=\"M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8l-5-5Z\"/><path d=\"M14 3v5h5\"/><path d=\"m9 14.5 2 2 4-4.5\"/>",
+ "qr": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><path d=\"M14 14h3v3M21 14v7h-4M14 18v3\"/>",
+ "sign": "<path d=\"M3 17c3-1 4-6 6-6s1 6 3 6 3-4 4-4 1.5 2 2.5 2\"/><path d=\"M3 21h18\"/>",
+ "id": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2\"/><circle cx=\"8.5\" cy=\"11\" r=\"2.3\"/><path d=\"M5 16.5a3.6 3.6 0 0 1 7 0M14 10h5M14 13.5h4\"/>",
+ "scan": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3\"/><path d=\"M7 12h10\"/>",
+ "person": "<circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M5 20.5a7 7 0 0 1 14 0\"/><path d=\"m15.5 14.5 1.8 1.8 3.2-3.3\"/>",
+ "back": "<path d=\"m9 6 6 6-6 6\"/>",
+ "prev": "<path d=\"m9 6 6 6-6 6\"/>",
+ "next": "<path d=\"m15 6-6 6 6 6\"/>",
+ "link": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>",
+ "home": "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/>"
+};
+export function icon(k,size,col='#6EF0FF',sw=1.6){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px ${col})">${IC[k]||''}</svg>`;}
