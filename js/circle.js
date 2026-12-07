@@ -158,11 +158,12 @@ function blockHome(i, a, done, fin, txtOp, lang, hl) {
 function blockLabel(i, a, on, lang, op) {
   const B = DATA.blocks[i], [t1, t2] = lang === 'ar' ? [B.ar, B.en] : [B.en, B.ar];
   const m = ((a % 360) + 360) % 360, up = m <= 180;
-  const [ix, iy] = P(166, a);
+  // the icon always sits above the name as you read it: outside it on the upper block, inside it on the two lower ones
+  const [ix, iy] = P(up ? 166 : 97, a);
   let s = `<g opacity="${f1(op)}">${iconG(B.icon, ix, iy, 22, on ? '#fff' : AQ)}`;
-  s += arctext(up ? 132 : 120, a, 110, t1, 15, '#fff', 700);
-  s += arctext(up ? 115 : 137, a, 110, t2, 10.5, '#BFEFFF', 500);
-  s += arctext(up ? 100 : 152, a, 30, String(NCH[i]), 10, AQ, 700);
+  s += arctext(up ? 132 : 125, a, 110, t1, 15, '#fff', 700);
+  s += arctext(up ? 115 : 141, a, 110, t2, 10.5, '#BFEFFF', 500);
+  s += arctext(up ? 100 : 157, a, 30, String(NCH[i]), 10, AQ, 700);
   return s + '</g>';
 }
 // ---------- state → target numbers
